@@ -47,7 +47,11 @@ function loadMigrationFiles() {
   const files = fs
     .readdirSync(migrationsDir)
     .filter((file) => file.endsWith('.js'))
-    .sort();
+    .sort((a, b) => {
+      const indexA = orderIndex.get(a) ?? Number.MAX_SAFE_INTEGER;
+      const indexB = orderIndex.get(b) ?? Number.MAX_SAFE_INTEGER;
+      return indexA - indexB || a.localeCompare(b);
+    });
 
   return files.map((file) => ({
     name: file,

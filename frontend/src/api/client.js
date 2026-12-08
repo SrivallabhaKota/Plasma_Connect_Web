@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000/api/v1',
-  timeout: 10000,
+  timeout: Number(process.env.REACT_APP_API_TIMEOUT_MS || 60000),
 });
 
 api.interceptors.request.use((config) => {

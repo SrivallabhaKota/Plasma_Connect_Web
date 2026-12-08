@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
-const { User, DonorProfile, PlasmaStock } = require('../models');
+const { sequelize, User, DonorProfile, PlasmaStock } = require('../models');
 const { ROLES } = require('../constants');
+const { runMigrations } = require('../../db/migrationRunner');
 
 async function seedData() {
   const password = await bcrypt.hash('Password@123', 10);
@@ -103,6 +104,22 @@ async function seedData() {
       });
     }
   }
+
+  console.log('Demo seed data ensured successfully');
+}
+
+if (require.main === module) {
+  (async () => {
+    try {
+      await sequelize.authenticate();
+      await runMigrations(sequelize);
+      await seedData();
+      process.exit(0);
+    } catch (error) {
+      console.error('Seeder failed:', error.message);
+      process.exit(1);
+    }
+  })();
 }
 
 module.exports = seedData;

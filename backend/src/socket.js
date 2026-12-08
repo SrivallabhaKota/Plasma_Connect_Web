@@ -1,20 +1,13 @@
 const { Server } = require('socket.io');
-const env = require('./config/env');
+const { corsOriginValidator } = require('./config/cors');
 const { verifyToken } = require('./utils/jwt');
 
 let io;
 
-function getAllowedOrigins() {
-  return env.clientOrigin
-    .split(',')
-    .map((item) => item.trim().replace(/\/$/, ''))
-    .filter(Boolean);
-}
-
 function initSocket(httpServer) {
   io = new Server(httpServer, {
     cors: {
-      origin: getAllowedOrigins(),
+      origin: corsOriginValidator,
       methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
       credentials: true,
     },

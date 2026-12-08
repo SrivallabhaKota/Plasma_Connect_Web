@@ -15,5 +15,7 @@ module.exports = {
     dialect: 'mysql',
     logging: process.env.DB_LOGGING === 'true' ? console.log : false,
   },
+  dbSsl: String(process.env.DB_SSL ?? 'false').toLowerCase() === 'true',
+  dbSslRejectUnauthorized: String(process.env.DB_SSL_REJECT_UNAUTHORIZED ?? 'true').toLowerCase() !== 'false',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:3500',
 };
